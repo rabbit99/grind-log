@@ -11,6 +11,7 @@
 | `privacy.html` | 隱私權政策（靜態頁）。Google OAuth 同意畫面的「隱私權政策網址」指向線上版的這一頁 |
 | `docs/` | 開發文件 |
 | `tools/` | 開發用工具：模擬 Google API 的測試頁產生器（`make-cloud-test.js`、`cloud-mock.js`） |
+| `tests/` | 自動化測試基線（Node test runner + jsdom，`npm test`），見 [development.md](development.md#自動化測試先跑這個) |
 | `CLAUDE.md` | 給 Claude Code 的開發指引 |
 
 沒有任何建置步驟或第三方前端套件。唯一的外部程式是 Google 登入元件（`https://accounts.google.com/gsi/client`）：只有啟用 Google 試算表同步、而且使用者按了連結或已經連結過時才載入。

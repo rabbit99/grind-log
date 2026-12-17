@@ -57,6 +57,22 @@ Claude Code 有 `review-merge` skill，會自動跑完第 3～5 步。它放在 
 
 ## 測試方法
 
+### 自動化測試（先跑這個）
+
+```bash
+npm install --ignore-scripts --package-lock=false
+npm test                       # node --test "tests/*.test.js"，約 15–25 秒，視機器而定
+```
+
+- 需要 Node `^22.22.2 || ^24.15.0 || >=26.0.0`（jsdom 30 的要求，也寫在 `package.json` 的 `engines`）；版本太舊會直接失敗，先升級 Node。
+- `--ignore-scripts` 避免下載 Electron 本體（electron 套件本身仍會被安裝，只是跑測試用不到）；`--package-lock=false` 是因為 repo 目前還沒有 lockfile、處置方式未定，先不要產生 `package-lock.json` 來 commit。
+
+- 用 Node 內建 test runner + jsdom，在 jsdom 裡真的執行 `index.html` 的 `<script>`，只用示範資料與 `tests/helpers/load-app.js` 的假資料 fixture，**不碰使用者的真實資料**。
+- 涵蓋：語法檢查、核心計算（`calculations.md`）、資料整理（`format.md`）、三頁籤與新增記錄流程、CSV 公式防護、匯出／匯入 round-trip、Google 同步（用 `tools/cloud-mock.js` 的假 API，不登入真的 Google）。
+- jsdom 沒有版面引擎：`getBoundingClientRect` 都是 0、沒有 `ResizeObserver`（測試工具補了替身）。**版面正確性不在自動化測試範圍**，改版面仍要用下面的預覽或真的瀏覽器截圖檢查（桌面與 375px 窄螢幕）。
+- 已知問題在 `tests/known-issues.test.js`：characterization test 釘住目前行為（對應 `tech-debt.md` 編號），`test.todo` 是希望的行為。修好一項時 characterization 會失敗，提醒把斷言改成正確行為，並從 `tech-debt.md` 刪掉該項。
+- 改功能時：先跑 `npm test` 確認基線是綠的，改完再跑一次；新行為要補測試。
+
 ### 預覽
 
 - `.claude/launch.json` 的 `grind-log` 設定，在 http://localhost:5599 開啟預覽。

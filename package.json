@@ -3,14 +3,15 @@
   "version": "1.0.0",
   "description": "分母會變動的進度追蹤 — 練功時段記錄與效率分析",
   "main": "main.js",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "test": "node --test \"tests/*.test.js\""
   },
   "devDependencies": {
-    "electron": "^32.0.0"
-  },
-  "dependencies": {
-    "jsdom": "^30.0.1",
-    "puppeteer": "^25.10.0"
+    "electron": "^32.0.0",
+    "jsdom": "^30.0.1"
   }
 }
